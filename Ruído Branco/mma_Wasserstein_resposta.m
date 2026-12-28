@@ -2,7 +2,7 @@ mma_ruido_branco
 %% Distancias de Wasserstein
 
 
-dimensoes = 1:4;
+dimensoes = 1:3;
 ordem = 2;
 intervalo = 1;
 duracao_efetiva = duracao - intervalo;
@@ -45,6 +45,6 @@ end
 set(gca,'fontsize',15)
 ylim([0,1.5*max(W)])
 
-title(["$\mathbf{x}$ Wasserstein Distances";"for $\Delta t = 1$ s and $\zeta = 0.05$"],FontSize=20,Interpreter="latex")
+title(["$_{n_r}\textrm{\textbf{samp}}_{\mathcal{X}(t)}$ Wasserstein Distances";"for $\Delta t = 1$ s and $\zeta = 0.05$"],FontSize=20,Interpreter="latex")
 xlabel("$t_1$ [s]",FontSize=20,Interpreter="latex")
-ylabel("$\hat{\mathcal{W}}_{2,m}(\mathbf{x}_1,\mathbf{x}_2)$",FontSize=20,Interpreter="latex")
+ylabel("$\hat{\mathrm{W}}_{2,m}\left({_{n_r}\textrm{\textbf{samp}}_{\mathcal{X}(t)}},{_{n_r}\textrm{\textbf{samp}}_{\mathcal{X}(t+ \Delta t)}}\right)$",FontSize=20,Interpreter="latex")

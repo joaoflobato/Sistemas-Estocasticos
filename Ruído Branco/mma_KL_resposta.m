@@ -65,6 +65,6 @@ end
 set(gca,'yscale','log','fontsize',15)
 ylim([0,1.5*max(KL)])
 
-title(["$\mathbf{x}$ KL-Divergences for $\Delta t = 1$ s and $\zeta = 0.05$"],FontSize=20,Interpreter="latex")
+title(["${_{n_r}\textrm{\textbf{samp}}_{\mathcal{X}(t)}}$ KL-Divergences";"for $\zeta = 0.05$ and $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
 xlabel("$t_1$ [s]",FontSize=20,Interpreter="latex")
-ylabel("$\hat{\textrm{KL}}(\hat{p}_{\mathbf{x}_1},\hat{p}_{\mathbf{x}_2})$",FontSize=20,Interpreter="latex")
+ylabel("$\hat{\textrm{KL}}_{\min}\left({_{n_r}\hat{p}_{\mathcal{X}(t_1)}},{_{n_r}\hat{p}_{\mathcal{X}(t_1+\Delta t)}}\right)$",FontSize=20,Interpreter="latex")

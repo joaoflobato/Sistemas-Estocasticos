@@ -3,7 +3,7 @@ mma_ruido_branco
 
 
 dimensoes = 1:3;
-qtd_urnas = 32;
+qtd_urnas = 22;
 intervalo = 1;
 duracao_efetiva = duracao - intervalo;
 indices_intervalo = intervalo*fs;
@@ -65,6 +65,6 @@ end
 set(gca,'yscale','log','fontsize',15)
 ylim([0,3*max(KL)])
 
-title(["$\mathbf{f}$ KL-Divergences for $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
+title(["${_{n_r}\textrm{\textbf{samp}}_{\mathcal{F}(t)}}$ KL-Divergences";"for $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
 xlabel("$t_1$ [s]",FontSize=20,Interpreter="latex")
-ylabel("$\hat{\textrm{KL}}(\hat{p}_{\mathbf{f}_1},\hat{p}_{\mathbf{f}_2})$",FontSize=20,Interpreter="latex")
+ylabel("$\hat{\textrm{KL}}_{\min}\left({_{n_r}\hat{p}_{\mathcal{F}(t_1)}},{_{n_r}\hat{p}_{\mathcal{F}(t_1+\Delta t)}}\right)$",FontSize=20,Interpreter="latex")

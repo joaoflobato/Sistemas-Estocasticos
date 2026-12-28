@@ -13,17 +13,20 @@ realizacoes_ruido_branco = sqrt(potencia) * randn(qtd_realizacoes, n_amostras);
 
 
 dimensoes = 1:3;
-qtd_urnas = 32;
+qtd_urnas = 21;
 intervalo = 1;
 duracao_efetiva = duracao - intervalo;
 indices_intervalo = intervalo*fs;
 instantes = 0:intervalo:duracao_efetiva-intervalo;
 
-for fator_amort = [0.01,0.2,1,5]
-figure
-legenda_amort = sprintf("%.2f",fator_amort);
+vetor_amort = [0.01,0.2,1,5,10];
+KL = zeros(numel(vetor_amort),duracao_efetiva,numel(dimensoes));
 
 
+
+for indice_amort = 1:numel(vetor_amort)
+
+fator_amort = vetor_amort(indice_amort);
 realizacoes_respostas = zeros(qtd_realizacoes,n_amostras);
 for realizacao_atual = 1:qtd_realizacoes
     
@@ -32,20 +35,15 @@ for realizacao_atual = 1:qtd_realizacoes
 
 end
 
-for m_atual = dimensoes
-
-KL = zeros(1,duracao_efetiva);
-indice_js = 1;
-
-
-for instante_atual = instantes
     
-    if m_atual == 1
-        indices1 = instante_atual*fs+1;
-    else
-        indices1 = (instante_atual*fs+1)*ones(1,m_atual) + [0:m_atual-1];
-    end
+    
+    indice_kl = 1;
 
+
+    for instante_atual = instantes
+    
+    for m_atual = dimensoes
+    indices1 = (instante_atual*fs+1)*ones(1,m_atual) + [0:m_atual-1];
     indices2 = indices1 + indices_intervalo-1;
 
     respostas1 = realizacoes_respostas(:,indices1)';
@@ -74,22 +72,30 @@ for instante_atual = instantes
     KL1 = abs(divergencia_KL(histograma_x1,histograma_x2,largura_urnas));
     KL2 = abs(divergencia_KL(histograma_x2,histograma_x1,largura_urnas));
 
-    KL(indice_js) = min([KL1,KL2]);
-    indice_js = 1 + indice_js;
+    KL(indice_amort,indice_kl,m_atual) = min([KL1,KL2]);
+    end
+    indice_kl = 1 + indice_kl;
+
+    end
+
 
 end
 
-hold on
 
-semilogy(instantes,KL,LineWidth=3,Color=minhasCores(m_atual,:))
+for m_atual = dimensoes
 
-end
+legenda_dim = sprintf("%d",m_atual);
 
+figure
+colororder(minhasCores)
+semilogy(instantes,KL(:,:,m_atual),LineWidth=3)
 
 set(gca,'yscale','log','fontsize',15)
-ylim([0,1.5*max(KL)])
+ylim([0,1.5*max(KL(numel(vetor_amort),:))])
 
-title(["$\mathbf{x}$ KL-Divergence";"for $\Delta t = 1$ s and $\zeta="+legenda_amort+"$"],FontSize=20,Interpreter="latex")
+title(["${_{n_r}\textrm{\textbf{samp}}_{\mathcal{X}(t)}}$ KL-Divergence";"for $\Delta t = 1$ s and $m="+legenda_dim+"$"],FontSize=20,Interpreter="latex")
 xlabel("$t_1$ [s]",FontSize=20,Interpreter="latex")
-ylabel("$\hat{\textrm{KL}}(\hat{p}_{\mathbf{x}_1},\hat{p}_{\mathbf{x}_2})$",FontSize=20,Interpreter="latex")
+ylabel("$\hat{\textrm{KL}}_{\min}\left({_{n_r}\hat{p}_{\mathcal{X}(t_1)}},{_{n_r}\hat{p}_{\mathcal{X}(t_1+\Delta t)}}\right)$",FontSize=20,Interpreter="latex")
+
+
 end

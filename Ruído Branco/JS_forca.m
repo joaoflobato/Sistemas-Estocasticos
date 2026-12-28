@@ -62,6 +62,6 @@ end
 set(gca,'yscale','log','fontsize',15)
 ylim([0,3*max(JS)])
 
-title(["$\mathbf{f}$ JS-Divergences for $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
+title(["${_{n_r}\textrm{\textbf{samp}}_{\mathcal{F}(t)}}$ JS-Divergences";"for $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
 xlabel("$t_1$ [s]",FontSize=20,Interpreter="latex")
-ylabel("$\hat{\textrm{JS}}(\hat{p}_{\mathbf{f}_1},\hat{p}_{\mathbf{f}_2})$",FontSize=20,Interpreter="latex")
+ylabel("$\hat{\textrm{JS}}\left({_{n_r}\hat{p}_{\mathcal{F}(t_1)}},{_{n_r}\hat{p}_{\mathcal{F}(t_1+\Delta t)}}\right)$",FontSize=20,Interpreter="latex")

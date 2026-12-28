@@ -1,18 +1,8 @@
 mma_ruido_branco
-%% Cores
-
-meuVerde = [9,133,66]/255;
-meuVermelho = [195, 40, 30]/255;
-meuPreto = [7, 3, 8]/255;
-meuAzul = [51, 51, 179]/255;
-meuRoxo = [150,30,119]/255;
-meuLaranja = [243,156,18]/255;
-
-minhasCores = [meuVermelho;meuPreto;meuAzul;meuVerde;meuLaranja;meuRoxo];
 %% Distancias de Wasserstein
 
 
-dimensoes = 1:4;
+dimensoes = 1:3;
 ordem = 2;
 intervalo = 1;
 duracao_efetiva = duracao - intervalo;
@@ -21,9 +11,12 @@ instantes = 0:intervalo:duracao_efetiva-intervalo;
 
 
 
+W_forca = zeros(3,duracao_efetiva);
+
+
+
 for m = dimensoes
 
-W = zeros(1,duracao_efetiva);
 indice_wass = 1;
 
 for instante_atual = instantes
@@ -39,21 +32,24 @@ for instante_atual = instantes
     forcas1 = realizacoes_ruido_branco(:,indices1);
     forcas2 = realizacoes_ruido_branco(:,indices2);
 
-     W(indice_wass) = wasserstein_distance_nd(forcas1',forcas2',ordem);
+
+     W_forca(m,indice_wass) = wasserstein_distance_nd(forcas1',forcas2',ordem);
      indice_wass = 1 + indice_wass;
 
 end
-
-hold on
-colororder(minhasCores)
-semilogy(instantes,W+m*10^-4,LineWidth=3)
-
 end
 
 
-set(gca,'fontsize',15)
-ylim([0,2*max(W)])
 
-title(["Wasserstein Distances between $\mathbf{f}$ Sections'";"Distributions for $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
+figure
+
+colororder(minhasCores)
+vies = repmat([1;2;3],1,duracao_efetiva)/10^4;
+plot(instantes,W_forca+vies,LineWidth=3)
+
+set(gca,'fontsize',15)
+ylim([0,1/100])
+
+title(["$_{n}\textrm{\textbf{samp}}_{\mathcal{F}(t)}$ Wasserstein Distances";"for $\Delta t = 1$ s"],FontSize=20,Interpreter="latex")
 xlabel("$t_1$ [s]",FontSize=20,Interpreter="latex")
-ylabel("$\hat{\mathcal{W}}_{2,m}(\mathbf{f}_1,\mathbf{f}_2)$",FontSize=20,Interpreter="latex")
+ylabel("$\hat{\mathrm{W}}_{2,m}\left({_{n}\textrm{\textbf{samp}}_{\mathcal{F}(t)}},{_{n}\textrm{\textbf{samp}}_{\mathcal{F}(t+ \Delta t)}}\right)$",FontSize=20,Interpreter="latex")
